@@ -69,11 +69,14 @@ justify-content:space-between;
 align-items:center;
 }
 
-.logo{
-font-size:28px;
-font-weight:bold;
-color:#0e9aa7;
+.logo-header{
+height:60px;
 animation:slideInDown 0.8s ease-out;
+}
+
+.logo-header img{
+height:100%;
+width:auto;
 }
 
 .btn-header{
@@ -587,17 +590,35 @@ background:#ffffff;
 text-align:center;
 }
 
-.final-cta h2{
+.final-cta-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.final-cta-text h2{
 font-size:40px;
 color:#0e9aa7;
 margin-bottom:30px;
 }
 
-.final-cta p{
+.final-cta-text p{
 font-size:20px;
 color:#666;
 margin-bottom:30px;
 line-height:1.8;
+}
+
+.final-cta-img{
+text-align:center;
+}
+
+.final-cta-img img{
+width:100%;
+max-width:400px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
 }
 
 /* Footer */
@@ -636,8 +657,8 @@ transform:scale(1.1);
 /* Responsivo */
 @media (max-width:768px) {
 
-.logo{
-font-size:24px;
+.logo-header{
+height:50px;
 }
 
 .hero-content{
@@ -663,6 +684,11 @@ grid-template-columns:1fr;
 gap:40px;
 }
 
+.final-cta-content{
+grid-template-columns:1fr;
+gap:40px;
+}
+
 .section-title{
 font-size:32px;
 }
@@ -671,7 +697,7 @@ font-size:32px;
 font-size:28px;
 }
 
-.final-cta h2{
+.final-cta-text h2{
 font-size:32px;
 }
 
@@ -686,7 +712,9 @@ font-size:32px;
 <!-- Header -->
 <header>
 <div class="container nav">
-<div class="logo">JOGA MELHOR BT</div>
+<div class="logo-header">
+<img src="https://imgur.com/7KjZpQq.jpg" alt="Joga Melhor BT Logo">
+</div>
 <a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn-header">
 Entrar no Grupo VIP
 </a>
@@ -792,7 +820,7 @@ QUERO ENTRAR NO GRUPO VIP
 </div>
 
 <div class="transformation-img">
-<img src="https://via.placeholder.com/450x550/f0f0f0/0e9aa7?text=Transformação" alt="Transformação">
+<img src="https://imgur.com/8YmKpJL.jpg" alt="Professor orientando aluna">
 </div>
 </div>
 </section>
@@ -801,7 +829,7 @@ QUERO ENTRAR NO GRUPO VIP
 <section class="professor-section">
 <div class="container professor-content">
 <div class="professor-img">
-<img src="https://via.placeholder.com/400x500/f0f0f0/0e9aa7?text=Duda+Beuren" alt="Duda Beuren">
+<img src="https://imgur.com/5PqW2nJ.jpg" alt="Duda Beuren">
 </div>
 
 <div class="professor-text">
@@ -944,13 +972,19 @@ QUERO ENTRAR NO GRUPO VIP DE WHATSAPP
 
 <!-- CTA Final -->
 <section class="final-cta">
-<div class="container">
+<div class="container final-cta-content">
+<div class="final-cta-text">
 <h2>Sua evolução começa hoje</h2>
 <p>Em apenas 30 dias você poderá jogar com mais confiança, segurança e prazer.</p>
 
 <a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn-main">
 QUERO ENTRAR NO GRUPO VIP DE WHATSAPP
 </a>
+</div>
+
+<div class="final-cta-img">
+<img src="https://imgur.com/4RmKxJZ.jpg" alt="Mulher vibrando com camiseta branca">
+</div>
 </div>
 </section>
 
