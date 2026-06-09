@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Joga Melhor BT Iniciação</title>
+<title>Joga Melhor BT - Iniciação em Beach Tennis</title>
 
 <style>
 
@@ -13,21 +12,49 @@
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:Arial,sans-serif;
+font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body{
 background:#ffffff;
 color:#333;
+line-height:1.6;
 }
 
+/* Animações */
+@keyframes slideInDown {
+from {
+opacity:0;
+transform:translateY(-30px);
+}
+to {
+opacity:1;
+transform:translateY(0);
+}
+}
+
+@keyframes fadeIn {
+from {
+opacity:0;
+}
+to {
+opacity:1;
+}
+}
+
+@keyframes pulse {
+0%, 100% { transform:scale(1); }
+50% { transform:scale(1.05); }
+}
+
+/* Header */
 header{
 background:#ffffff;
 padding:20px;
 position:sticky;
 top:0;
 z-index:999;
-box-shadow:0 2px 10px rgba(0,0,0,.1);
+box-shadow:0 2px 10px rgba(0,0,0,.08);
 }
 
 .container{
@@ -46,136 +73,538 @@ align-items:center;
 font-size:28px;
 font-weight:bold;
 color:#0e9aa7;
+animation:slideInDown 0.8s ease-out;
 }
 
-.hero{
-padding:60px 20px;
-background:#f8f8f8;
-}
-
-.hero-content{
-display:flex;
-flex-wrap:wrap;
-align-items:center;
-justify-content:space-between;
-gap:40px;
-}
-
-.hero-text{
-flex:1;
-min-width:300px;
-}
-
-.hero-text h1{
-font-size:52px;
-margin-bottom:20px;
-color:#0e9aa7;
-}
-
-.hero-text p{
-font-size:22px;
-line-height:1.5;
-margin-bottom:30px;
-}
-
-.hero-img{
-flex:1;
-text-align:center;
-}
-
-.hero-img img{
-max-width:100%;
-border-radius:20px;
-}
-
-.btn{
+.btn-header{
 display:inline-block;
 background:#25D366;
 color:white;
-padding:18px 30px;
+padding:12px 24px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+font-size:16px;
+transition:all .3s ease;
+}
+
+.btn-header:hover{
+transform:translateY(-2px);
+box-shadow:0 5px 15px rgba(37,211,102,.3);
+}
+
+/* Hero Section */
+.hero{
+padding:80px 20px;
+background:#ffffff;
+position:relative;
+overflow:hidden;
+}
+
+.hero-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.hero-text h3{
+color:#0e9aa7;
+font-size:16px;
+font-weight:600;
+letter-spacing:2px;
+margin-bottom:10px;
+text-transform:uppercase;
+animation:fadeIn 0.8s ease-out;
+}
+
+.hero-text h1{
+font-size:56px;
+margin:20px 0;
+color:#000;
+line-height:1.2;
+animation:slideInDown 0.8s ease-out 0.2s backwards;
+}
+
+.hero-text p{
+font-size:20px;
+color:#666;
+margin-bottom:30px;
+line-height:1.8;
+animation:slideInDown 0.8s ease-out 0.4s backwards;
+}
+
+.benefits-list{
+list-style:none;
+margin:30px 0;
+}
+
+.benefits-list li{
+font-size:18px;
+margin:15px 0;
+padding-left:40px;
+position:relative;
+color:#333;
+}
+
+.benefits-list li:before{
+content:"✅";
+position:absolute;
+left:0;
+font-size:24px;
+}
+
+.hero-img{
+text-align:center;
+position:relative;
+}
+
+.hero-img img{
+width:100%;
+max-width:500px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+animation:fadeIn 0.8s ease-out 0.6s backwards;
+}
+
+.btn-main{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:20px 40px;
 border-radius:50px;
 text-decoration:none;
 font-weight:bold;
 font-size:18px;
-transition:.3s;
+transition:all .3s ease;
+margin-top:20px;
+border:none;
+cursor:pointer;
+animation:slideInDown 0.8s ease-out 0.8s backwards;
 }
 
-.btn:hover{
-transform:scale(1.05);
+.btn-main:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(37,211,102,.4);
 }
 
-.section{
-padding:60px 20px;
+/* Seção DOR */
+.pain-section{
+padding:80px 20px;
+background:#f8f8f8;
 }
 
 .section-title{
 text-align:center;
-font-size:36px;
-margin-bottom:40px;
+font-size:40px;
 color:#0e9aa7;
+margin-bottom:60px;
+font-weight:bold;
 }
 
-.cards{
+.pain-grid{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-gap:20px;
+grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+gap:30px;
 }
 
-.card{
+.pain-card{
 background:white;
-padding:25px;
+padding:30px;
 border-radius:15px;
-box-shadow:0 5px 15px rgba(0,0,0,.08);
 text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+transition:all .3s ease;
 }
 
-.benefits{
+.pain-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.pain-icon{
+font-size:40px;
+margin-bottom:15px;
+}
+
+.pain-card p{
+font-size:18px;
+color:#333;
+line-height:1.6;
+}
+
+/* Seção Transformação */
+.transformation{
+padding:80px 20px;
+background:#ffffff;
+}
+
+.transformation-content{
 display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:20px;
-}
-
-.benefit{
-padding:20px;
-background:#f5f5f5;
-border-radius:15px;
-}
-
-.professor{
-display:flex;
-flex-wrap:wrap;
+grid-template-columns:1fr 1fr;
+gap:80px;
 align-items:center;
-gap:40px;
 }
 
-.professor img{
-width:300px;
-border-radius:20px;
+.before-after{
+flex:1;
 }
 
-.price{
-background:#04263d;
-color:white;
-text-align:center;
-padding:60px 20px;
-}
-
-.price h2{
-font-size:48px;
-margin-bottom:20px;
-}
-
-.price p{
+.before-after h3{
+color:#0e9aa7;
 font-size:24px;
 margin-bottom:20px;
+font-weight:bold;
 }
 
-.footer{
+.before, .after{
+margin-bottom:40px;
+}
+
+.before h4{
+color:#d32f2f;
+font-size:20px;
+margin-bottom:15px;
+}
+
+.after h4{
+color:#25D366;
+font-size:20px;
+margin-bottom:15px;
+}
+
+.before-after ul{
+list-style:none;
+}
+
+.before-after li{
+font-size:18px;
+margin:12px 0;
+padding-left:35px;
+position:relative;
+}
+
+.before li:before{
+content:"❌";
+position:absolute;
+left:0;
+}
+
+.after li:before{
+content:"✅";
+position:absolute;
+left:0;
+}
+
+.transformation-img{
+text-align:center;
+}
+
+.transformation-img img{
+width:100%;
+max-width:450px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+}
+
+/* Seção Professor */
+.professor-section{
+padding:80px 20px;
+background:#f8f8f8;
+}
+
+.professor-content{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:60px;
+align-items:center;
+}
+
+.professor-img{
+text-align:center;
+}
+
+.professor-img img{
+width:100%;
+max-width:400px;
+border-radius:20px;
+box-shadow:0 20px 60px rgba(0,0,0,.15);
+}
+
+.professor-text h2{
+font-size:36px;
+color:#0e9aa7;
+margin-bottom:30px;
+}
+
+.professor-text h3{
+font-size:28px;
+color:#333;
+margin:20px 0;
+}
+
+.professor-text .subtitle{
+color:#666;
+font-size:16px;
+margin-bottom:15px;
+}
+
+.professor-text p{
+font-size:18px;
+color:#333;
+line-height:1.8;
+margin:20px 0;
+font-style:italic;
+padding:20px;
+background:white;
+border-left:4px solid #0e9aa7;
+border-radius:5px;
+}
+
+/* Seção Módulos */
+.modules-section{
+padding:80px 20px;
+background:#ffffff;
+}
+
+.modules-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+gap:20px;
+}
+
+.module-card{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+border-top:4px solid #0e9aa7;
+transition:all .3s ease;
+}
+
+.module-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.module-number{
+font-size:32px;
+font-weight:bold;
+color:#0e9aa7;
+margin-bottom:10px;
+}
+
+.module-card h3{
+font-size:22px;
+color:#333;
+}
+
+/* Seção Bônus */
+.bonus-section{
+padding:80px 20px;
+background:#f8f8f8;
+}
+
+.bonus-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(200px, 1fr));
+gap:30px;
+}
+
+.bonus-card{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.bonus-icon{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.bonus-card p{
+font-size:18px;
+color:#333;
+font-weight:600;
+}
+
+/* Seção Depoimentos */
+.testimonials-section{
+padding:80px 20px;
+background:#ffffff;
+}
+
+.testimonials-carousel{
+display:grid;
+grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+gap:30px;
+}
+
+.testimonial-card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+text-align:center;
+transition:all .3s ease;
+}
+
+.testimonial-card:hover{
+transform:translateY(-5px);
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.stars{
+color:#ffc107;
+font-size:24px;
+margin-bottom:15px;
+}
+
+.testimonial-text{
+font-size:18px;
+color:#333;
+font-style:italic;
+line-height:1.8;
+margin:15px 0;
+}
+
+/* Seção Garantia */
+.guarantee-section{
+padding:80px 20px;
+background:#f8f8f8;
+}
+
+.guarantee-content{
+max-width:700px;
+margin:0 auto;
+text-align:center;
+background:white;
+padding:50px;
+border-radius:15px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.guarantee-content h2{
+font-size:36px;
+color:#0e9aa7;
+margin-bottom:20px;
+}
+
+.guarantee-content p{
+font-size:18px;
+color:#333;
+line-height:1.8;
+}
+
+/* Seção Oferta */
+.offer-section{
+padding:80px 20px;
+background:linear-gradient(135deg, #0e9aa7 0%, #0a7a7f 100%);
+color:white;
+text-align:center;
+}
+
+.offer-content{
+max-width:800px;
+margin:0 auto;
+}
+
+.offer-content h2{
+font-size:36px;
+margin-bottom:30px;
+}
+
+.price-container{
+margin:40px 0;
+}
+
+.price-original{
+font-size:28px;
+text-decoration:line-through;
+opacity:0.7;
+margin-right:20px;
+}
+
+.price-final{
+font-size:56px;
+font-weight:bold;
+color:#25D366;
+}
+
+.offer-features{
+list-style:none;
+margin:40px 0;
+text-align:left;
+display:inline-block;
+}
+
+.offer-features li{
+font-size:18px;
+margin:15px 0;
+padding-left:40px;
+position:relative;
+}
+
+.offer-features li:before{
+content:"✔";
+position:absolute;
+left:0;
+font-weight:bold;
+color:#25D366;
+}
+
+.btn-offer{
+display:inline-block;
+background:#25D366;
+color:white;
+padding:20px 50px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+font-size:18px;
+transition:all .3s ease;
+margin-top:20px;
+border:none;
+cursor:pointer;
+}
+
+.btn-offer:hover{
+transform:translateY(-3px);
+box-shadow:0 10px 25px rgba(37,211,102,.5);
+}
+
+/* CTA Final */
+.final-cta{
+padding:80px 20px;
+background:#ffffff;
+text-align:center;
+}
+
+.final-cta h2{
+font-size:40px;
+color:#0e9aa7;
+margin-bottom:30px;
+}
+
+.final-cta p{
+font-size:20px;
+color:#666;
+margin-bottom:30px;
+line-height:1.8;
+}
+
+/* Footer */
+footer{
 padding:30px;
 text-align:center;
-background:#f2f2f2;
+background:#333;
+color:white;
 }
 
+/* WhatsApp Fixo */
 .whatsapp-fixed{
 position:fixed;
 right:20px;
@@ -187,10 +616,65 @@ border-radius:50%;
 display:flex;
 align-items:center;
 justify-content:center;
-font-size:32px;
+font-size:36px;
 text-decoration:none;
 color:white;
 box-shadow:0 5px 20px rgba(0,0,0,.3);
+z-index:999;
+transition:all .3s ease;
+animation:pulse 2s infinite;
+}
+
+.whatsapp-fixed:hover{
+transform:scale(1.1);
+}
+
+/* Responsivo */
+@media (max-width:768px) {
+
+.logo{
+font-size:24px;
+}
+
+.hero-content{
+grid-template-columns:1fr;
+gap:40px;
+}
+
+.hero-text h1{
+font-size:36px;
+}
+
+.hero-text p{
+font-size:18px;
+}
+
+.transformation-content{
+grid-template-columns:1fr;
+gap:40px;
+}
+
+.professor-content{
+grid-template-columns:1fr;
+gap:40px;
+}
+
+.section-title{
+font-size:32px;
+}
+
+.offer-content h2{
+font-size:28px;
+}
+
+.price-final{
+font-size:40px;
+}
+
+.final-cta h2{
+font-size:32px;
+}
+
 }
 
 </style>
@@ -199,172 +683,292 @@ box-shadow:0 5px 20px rgba(0,0,0,.3);
 
 <body>
 
+<!-- Header -->
 <header>
-
 <div class="container nav">
-
-<div class="logo">
-DUDA BEUREN
-</div>
-
-<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn">
-Grupo VIP
+<div class="logo">JOGA MELHOR BT</div>
+<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn-header">
+Entrar no Grupo VIP
 </a>
-
 </div>
-
 </header>
 
+<!-- Hero Section -->
 <section class="hero">
-
 <div class="container hero-content">
-
 <div class="hero-text">
+<h3>Curso Online para Mulheres Iniciantes</h3>
+<h1>JOGA MELHOR BT INICIAÇÃO</h1>
+<p>Aprenda Beach Tennis do jeito certo, mesmo que hoje você tenha vergonha de jogar, erre bolas fáceis ou não saiba se posicionar em quadra.</p>
 
-<h1>JOGA MELHOR BT</h1>
+<ul class="benefits-list">
+<li>Método passo a passo</li>
+<li>Aprenda se divertindo</li>
+<li>Aulas dinâmicas e divertidas</li>
+<li>Queime muitas calorias</li>
+<li>Aumente sua performance</li>
+</ul>
 
-<p>
-Aprenda o passo a passo para jogar Beach Tennis com confiança, técnica e segurança em apenas 30 dias.
-</p>
-
-<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn">
+<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn-main">
 QUERO ENTRAR NO GRUPO VIP
 </a>
-
 </div>
 
 <div class="hero-img">
-
-<img src="hero.jpg" alt="Beach Tennis">
-
+<img src="https://via.placeholder.com/500x600/f0f0f0/0e9aa7?text=Beach+Tennis" alt="Beach Tennis">
 </div>
-
 </div>
-
 </section>
 
-<section class="section">
-
+<!-- Seção DOR -->
+<section class="pain-section">
 <div class="container">
+<h2 class="section-title">Você se identifica com alguma destas situações?</h2>
 
-<h2 class="section-title">
-Você se identifica?
-</h2>
-
-<div class="cards">
-
-<div class="card">
-Tenho vergonha de jogar
+<div class="pain-grid">
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Tenho vergonha de jogar</p>
 </div>
-
-<div class="card">
-Não sei me posicionar
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Fico perdida dentro da quadra</p>
 </div>
-
-<div class="card">
-Erro bolas fáceis
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Não acompanho o ritmo das outras jogadoras</p>
 </div>
-
-<div class="card">
-Não entendo as regras
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Tenho medo de errar bolas fáceis</p>
 </div>
-
-<div class="card">
-Não acompanho o ritmo
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Não entendo as regras</p>
 </div>
-
-<div class="card">
-Tenho medo de decepcionar minha parceira
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Evito participar dos jogos</p>
 </div>
-
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Sinto que atrapalho minha parceira</p>
 </div>
-
+<div class="pain-card">
+<div class="pain-icon">📍</div>
+<p>Acho que nunca vou aprender</p>
 </div>
-
+</div>
+</div>
 </section>
 
-<section class="section">
+<!-- Seção Transformação -->
+<section class="transformation">
+<div class="container transformation-content">
+<div class="before-after">
+<h2 class="section-title">Imagine entrar em quadra sentindo confiança</h2>
 
+<div class="before">
+<h4>Antes:</h4>
+<ul>
+<li>Medo</li>
+<li>Insegurança</li>
+<li>Falta de técnica</li>
+<li>Falta de posicionamento</li>
+</ul>
+</div>
+
+<div class="after">
+<h4>Depois:</h4>
+<ul>
+<li>Segurança</li>
+<li>Controle dos golpes</li>
+<li>Melhor leitura de jogo</li>
+<li>Mais diversão</li>
+<li>Mais amizades</li>
+<li>Mais saúde</li>
+</ul>
+</div>
+</div>
+
+<div class="transformation-img">
+<img src="https://via.placeholder.com/450x550/f0f0f0/0e9aa7?text=Transformação" alt="Transformação">
+</div>
+</div>
+</section>
+
+<!-- Seção Professor -->
+<section class="professor-section">
+<div class="container professor-content">
+<div class="professor-img">
+<img src="https://via.placeholder.com/400x500/f0f0f0/0e9aa7?text=Duda+Beuren" alt="Duda Beuren">
+</div>
+
+<div class="professor-text">
+<h2>Quem será seu professor?</h2>
+<h3>Duda Beuren</h3>
+<p class="subtitle">Professor de Educação Física</p>
+<p class="subtitle">Especialista em Iniciantes</p>
+<p class="subtitle">Mais de 25 anos de experiência</p>
+
+<p>"Minha missão é transformar a insegurança em confiança. Eu ensino mulheres iniciantes de forma simples, segura e respeitando o ritmo de cada aluna."</p>
+</div>
+</div>
+</section>
+
+<!-- Seção Módulos -->
+<section class="modules-section">
 <div class="container">
+<h2 class="section-title">O que você vai aprender</h2>
 
-<h2 class="section-title">
-O que você vai aprender
-</h2>
-
-<div class="benefits">
-
-<div class="benefit">Empunhadura</div>
-<div class="benefit">Movimentação</div>
-<div class="benefit">Regras</div>
-<div class="benefit">Voleio</div>
-<div class="benefit">Saque</div>
-<div class="benefit">Posicionamento</div>
-<div class="benefit">Estratégia</div>
-<div class="benefit">Confiança em Quadra</div>
-
+<div class="modules-grid">
+<div class="module-card">
+<div class="module-number">01</div>
+<h3>Boas-vindas</h3>
 </div>
-
+<div class="module-card">
+<div class="module-number">02</div>
+<h3>Conhecendo a Quadra</h3>
 </div>
-
+<div class="module-card">
+<div class="module-number">03</div>
+<h3>Empunhaduras</h3>
+</div>
+<div class="module-card">
+<div class="module-number">04</div>
+<h3>Movimentação</h3>
+</div>
+<div class="module-card">
+<div class="module-number">05</div>
+<h3>Regras</h3>
+</div>
+<div class="module-card">
+<div class="module-number">06</div>
+<h3>Saque</h3>
+</div>
+<div class="module-card">
+<div class="module-number">07</div>
+<h3>Voleio</h3>
+</div>
+<div class="module-card">
+<div class="module-number">08</div>
+<h3>Golpes Básicos</h3>
+</div>
+<div class="module-card">
+<div class="module-number">09</div>
+<h3>Posicionamento</h3>
+</div>
+<div class="module-card">
+<div class="module-number">10</div>
+<h3>Confiança e Evolução</h3>
+</div>
+</div>
+</div>
 </section>
 
-<section class="section">
+<!-- Seção Bônus -->
+<section class="bonus-section">
+<div class="container">
+<h2 class="section-title">Bônus Exclusivos</h2>
 
-<div class="container professor">
-
-<img src="duda.jpg">
-
-<div>
-
-<h2 class="section-title">
-Conheça seu professor
-</h2>
-
-<p>
-Sou Duda Beuren, professor de Educação Física há mais de 25 anos.
-Minha missão é ajudar adultos iniciantes a aprender Beach Tennis de forma correta, segura e divertida.
-</p>
-
-<br>
-
-<p>
-✔ Aulas dinâmicas e divertidas
-<br>
-✔ Aprenda se divertindo
-<br>
-✔ Queime muitas calorias
-<br>
-✔ Melhore seu jogo
-<br>
-✔ Aumente sua performance
-</p>
-
+<div class="bonus-grid">
+<div class="bonus-card">
+<div class="bonus-icon">🎁</div>
+<p>Aula Aerobeach</p>
 </div>
-
+<div class="bonus-card">
+<div class="bonus-icon">🎁</div>
+<p>Guia Rápido de Regras</p>
 </div>
-
+<div class="bonus-card">
+<div class="bonus-icon">🎁</div>
+<p>Checklist da Iniciante</p>
+</div>
+<div class="bonus-card">
+<div class="bonus-icon">🎁</div>
+<p>Plano de Evolução de 30 Dias</p>
+</div>
+</div>
+</div>
 </section>
 
-<section class="price">
+<!-- Seção Depoimentos -->
+<section class="testimonials-section">
+<div class="container">
+<h2 class="section-title">O que as alunas falam</h2>
 
+<div class="testimonials-carousel">
+<div class="testimonial-card">
+<div class="stars">★★★★★</div>
+<p class="testimonial-text">"Hoje entro em quadra sem medo."</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">★★★★★</div>
+<p class="testimonial-text">"Aprendi muito mais rápido do que imaginava."</p>
+</div>
+<div class="testimonial-card">
+<div class="stars">★★★★★</div>
+<p class="testimonial-text">"Finalmente entendi posicionamento."</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Seção Garantia -->
+<section class="guarantee-section">
+<div class="container">
+<div class="guarantee-content">
+<h2>Garantia de 7 dias</h2>
+<p>Se perceber que o curso não é para você, basta solicitar o reembolso dentro do prazo. Sem perguntas, sem complicações.</p>
+</div>
+</div>
+</section>
+
+<!-- Seção Oferta -->
+<section class="offer-section">
+<div class="container offer-content">
 <h2>Investimento</h2>
 
-<p>R$ 497,00</p>
+<div class="price-container">
+<span class="price-original">De R$ 697</span>
+<span class="price-final">Por R$ 497</span>
+</div>
 
-<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn">
-ENTRAR NO GRUPO VIP
+<ul class="offer-features">
+<li>Curso completo</li>
+<li>Bônus exclusivos</li>
+<li>Certificado</li>
+<li>Acesso por 1 ano</li>
+<li>Suporte direto</li>
+</ul>
+
+<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn-offer">
+QUERO ENTRAR NO GRUPO VIP DE WHATSAPP
 </a>
-
+</div>
 </section>
 
-<footer class="footer">
+<!-- CTA Final -->
+<section class="final-cta">
+<div class="container">
+<h2>Sua evolução começa hoje</h2>
+<p>Em apenas 30 dias você poderá jogar com mais confiança, segurança e prazer.</p>
 
-© 2026 Duda Beuren Beach Tennis
+<a href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." class="btn-main">
+QUERO ENTRAR NO GRUPO VIP DE WHATSAPP
+</a>
+</div>
+</section>
 
+<!-- Footer -->
+<footer>
+<div class="container">
+<p>&copy; 2026 Duda Beuren Beach Tennis. Todos os direitos reservados.</p>
+</div>
 </footer>
 
-<a class="whatsapp-fixed"
-href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP.">
+<!-- WhatsApp Fixo -->
+<a class="whatsapp-fixed" href="https://wa.me/5551999999999?text=Olá%20Duda!%20Quero%20entrar%20no%20Grupo%20VIP." title="Clique para abrir WhatsApp">
 💬
 </a>
 
